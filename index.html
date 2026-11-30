@@ -226,6 +226,123 @@
             </div>
           </details>
         </article>
+
+        <!-- HWS Classroom Directory V4 -->
+        <article class="project-card featured" id="project-hws-classroom-directory">
+          <img class="project-thumb" src="assets/images/projects/hws-classroom-directory.png" width="1280" height="800" alt="HWS Classroom Directory — ArcGIS Experience Builder demo">
+          <div class="project-body">
+            <p class="project-org">Hobart and William Smith Colleges</p>
+            <h3><a href="#project-hws-classroom-directory">HWS Classroom Directory — V4</a></h3>
+            <p class="project-summary">
+              A GIS-backed classroom information system: Survey123 collection, a three-level hosted feature model
+              (classroom → wall → port), and an Experience Builder interface for building-level discovery and
+              hierarchical room detail—not a flat room list.
+            </p>
+            <div class="tags">
+              <span class="tag">Survey123</span>
+              <span class="tag">ArcGIS Online</span>
+              <span class="tag">Experience Builder</span>
+              <span class="tag">Relational GIS</span>
+            </div>
+            <p class="project-links">
+              <a href="https://experience.arcgis.com/experience/d01731b71749402d8f7d27e3e18c0a1c" rel="noopener noreferrer">Live demo</a>
+            </p>
+          </div>
+          <details class="case-study case-study--featured">
+            <summary>Case study</summary>
+            <div class="case-study-inner">
+              <h4>Problem</h4>
+              <p>
+                Staff and faculty need room-level teaching technology, access, and wall or port details across campus
+                buildings. A single wide table makes repeating wall and port attributes hard to maintain and awkward to
+                present when counts vary by room.
+              </p>
+              <p>
+                Intended users include technical support and academic staff who look up classroom equipment, key access,
+                displays, and network port placement by building and room.
+              </p>
+              <h4>What I Built</h4>
+              <p>
+                Version 4 reframes the directory as a relational GIS system: Survey123 for structured collection, ArcGIS
+                Online hosted feature services for storage, web maps with configured pop-ups, and an Experience Builder
+                application that filters classrooms by building name and walks users through classroom, wall, and port
+                detail. The public portfolio demo uses fictional classroom data on real building names (see Status &amp;
+                Results).
+              </p>
+              <h4>System architecture</h4>
+              <figure class="architecture">
+                <img src="assets/images/projects/hws-directory-architecture.svg" width="640" height="320" alt="Architecture: Survey123 to hosted feature services; Classroom, Wall, and Port layers; web maps; Experience Builder with building-name filter">
+                <figcaption>
+                  Collection and hosting on ArcGIS Online; related records linked by GlobalID and parentGlobalID. Building
+                  selection in the app filters classrooms by building name—not a GlobalID relationship.
+                </figcaption>
+              </figure>
+              <p class="case-study-flow" style="font-size:0.875rem;margin:0.75rem 0 1rem;">
+                Survey123 collection workflow → ArcGIS Online hosted feature service → Classroom records (with related Wall
+                and Port records) → Web maps and pop-ups → Experience Builder: building selection → classroom details → wall
+                and port details.
+              </p>
+              <h4>V4 relational data model</h4>
+              <p><strong>Classroom (parent)</strong></p>
+              <p>
+                Room-level attributes include building name and classroom identifier, room type and key-access requirement,
+                primary display, teaching-station type and device, walk-up cables, student computer count, projector
+                availability and count, mounted speakers, and other equipment notes. The schema retains some overlapping
+                legacy fields; not every duplicate column was removed.
+              </p>
+              <p><strong>Wall (child)</strong> — <em>Classroom.globalid → Wall.parentglobalid</em> (one classroom, many walls)</p>
+              <ul>
+                <li>Wall position, window and outlet counts, board availability, whiteboard and chalkboard counts, photographs.</li>
+              </ul>
+              <p><strong>Port (grandchild)</strong> — <em>Wall.globalid → Port.parentglobalid</em> (one wall, many ports)</p>
+              <ul>
+                <li>Port label and port notes.</li>
+              </ul>
+              <p>
+                Repeating wall and port information lives in related records instead of widening the classroom table,
+                so rooms can have variable wall and port counts while keeping each port tied to its wall context.
+              </p>
+              <p>
+                <strong>Building → classroom</strong> in the application matches the selected building <em>name</em> to
+                filter classroom records. <strong>Classroom → wall → port</strong> uses explicit one-to-many
+                parentGlobalID relationships—not building-name matching.
+              </p>
+              <h4>Application layer</h4>
+              <p>
+                Configured in ArcGIS Experience Builder on top of hosted layers and maps (not a separate custom backend):
+              </p>
+              <ul>
+                <li>Building cards with names, descriptions, and images.</li>
+                <li>Classroom list filtered when a building is selected; classroom and building search.</li>
+                <li>Structured detail cards for room equipment and access information.</li>
+                <li>Related wall sections with expandable details and photographs.</li>
+                <li>Port information shown within wall context.</li>
+                <li>Separate desktop and mobile layouts sharing the same underlying data model.</li>
+              </ul>
+              <h4>Technical decisions</h4>
+              <ul>
+                <li>Related feature classes for walls and ports instead of repeating columns on a single classroom table.</li>
+                <li>Survey123 for repeatable, field-based collection into hosted services.</li>
+                <li>Pop-ups and Experience Builder widgets for presentation rather than custom application code outside the ArcGIS stack.</li>
+                <li>Read-only public feature service for the portfolio demo, separate from operational directory services.</li>
+              </ul>
+              <h4>Status &amp; Results</h4>
+              <p>
+                <strong>Public portfolio demonstration.</strong> Retains 17 real HWS building names with fictional classroom,
+                equipment, wall, port, access, and coordinate data: 34 sample classrooms, 136 sample wall records, and 170
+                sample port records (demo dataset counts only—not production totals or impact metrics).
+              </p>
+              <p>
+                The same supplied classroom JPEG appears throughout as an illustrative placeholder; it does not depict the
+                listed buildings or rooms. Photographs in the demo are illustrative. This is not an official HWS directory.
+              </p>
+              <p>
+                <a href="https://experience.arcgis.com/experience/d01731b71749402d8f7d27e3e18c0a1c" rel="noopener noreferrer">Live demo</a>
+                (read-only hosted layers).
+              </p>
+            </div>
+          </details>
+        </article>
       </div>
 
       <h3 class="section-label" style="margin-top:2rem;">Additional projects</h3>

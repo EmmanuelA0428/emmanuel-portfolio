@@ -95,11 +95,21 @@ const sfgcUrl = process.env.SFGC_CAPTURE_URL || "";
 const sfgcUser = process.env.SFGC_CAPTURE_USER || "admin";
 const sfgcPass = process.env.SFGC_CAPTURE_PASS || "admin123";
 
+async function captureHwsDirectory(page) {
+  await page.goto("https://experience.arcgis.com/experience/d01731b71749402d8f7d27e3e18c0a1c/", {
+    waitUntil: "domcontentloaded",
+    timeout: 120000,
+  });
+  await page.waitForTimeout(12000);
+  await page.screenshot({ path: path.join(outDir, "hws-classroom-directory.png"), fullPage: false });
+}
+
 const tasks = [
   { name: "geneva-aq.png", run: () => captureGeneva(page) },
   { name: "it-stinks.png", run: () => captureItStinks(page) },
   { name: "bpg-web.png", run: () => captureBpg(page) },
   { name: "gis-town.png", run: () => captureGisTown(page) },
+  { name: "hws-classroom-directory.png", run: () => captureHwsDirectory(page) },
 ];
 
 if (sfgcUrl) {
