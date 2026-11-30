@@ -270,17 +270,16 @@
                 Results).
               </p>
               <h4>System architecture</h4>
-              <figure class="architecture">
-                <img src="assets/images/projects/hws-directory-architecture.svg" width="640" height="320" alt="Architecture: Survey123 to hosted feature services; Classroom, Wall, and Port layers; web maps; Experience Builder with building-name filter">
-                <figcaption>
-                  Collection and hosting on ArcGIS Online; related records linked by GlobalID and parentGlobalID. Building
-                  selection in the app filters classrooms by building name—not a GlobalID relationship.
-                </figcaption>
-              </figure>
-              <p class="case-study-flow" style="font-size:0.875rem;margin:0.75rem 0 1rem;">
-                Survey123 collection workflow → ArcGIS Online hosted feature service → Classroom records (with related Wall
-                and Port records) → Web maps and pop-ups → Experience Builder: building selection → classroom details → wall
-                and port details.
+              <p>
+                Survey123 feeds a collection workflow into ArcGIS Online hosted feature services. Classroom records sit at the
+                top of the hierarchy; wall and port records hang beneath as related features linked by GlobalID and
+                parentGlobalID. Web maps and configured pop-ups expose that structure, and an Experience Builder application
+                drives the user flow: building selection → classroom details → wall and port details.
+              </p>
+              <p>
+                Collection and hosting live on ArcGIS Online. Related records use GlobalID and parentGlobalID. When a user
+                picks a building, the app filters classrooms by <em>building name</em>—that match is not a GlobalID
+                relationship.
               </p>
               <h4>V4 relational data model</h4>
               <p><strong>Classroom (parent)</strong></p>
